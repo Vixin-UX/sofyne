@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Recursos — SOFYNE</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;scroll-behavior:smooth;}
+body{background:#05020f;color:white;overflow-x:hidden;}
+.bg-glow{position:fixed;width:900px;height:900px;background:radial-gradient(circle,#6f00ff 0%,transparent 70%);opacity:.2;top:-300px;right:-250px;z-index:-1;pointer-events:none;}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;position:sticky;top:0;background:rgba(5,2,15,.92);backdrop-filter:blur(12px);z-index:999;border-bottom:1px solid rgba(255,255,255,.05);}
+.logo{font-size:1.8rem;font-weight:800;color:#b66dff;text-decoration:none;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.75);transition:.25s;font-size:.95rem;}
+.nav-links a:hover,.nav-links a.active{color:#ccff00;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.login-btn{padding:10px 22px;border:none;border-radius:30px;background:#7d2cff;color:white;cursor:pointer;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-block;transition:.2s;}
+.login-btn:hover{background:#9040ff;}
+.primary-btn{padding:12px 24px;border:none;border-radius:40px;background:#ccff00;font-weight:700;cursor:pointer;color:#05020f;font-family:'Outfit',sans-serif;font-size:.9rem;transition:.2s;text-decoration:none;display:inline-block;}
+.primary-btn:hover{background:#d9ff33;}
+
+/* PAGE HEADER */
+.page-header{padding:60px 8% 40px;}
+.page-header h1{font-size:3rem;font-weight:800;margin-bottom:12px;}
+.page-header p{opacity:.65;font-size:1.05rem;}
+
+/* SEARCH BAR */
+.search-section{padding:0 8% 40px;}
+.search-bar{display:flex;gap:12px;align-items:center;background:#0d081b;border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:10px 16px;max-width:700px;}
+.search-bar input{flex:1;background:none;border:none;color:white;font-size:1rem;font-family:'Outfit',sans-serif;outline:none;}
+.search-bar input::placeholder{color:rgba(255,255,255,.35);}
+.search-bar button{background:#7d2cff;border:none;color:white;padding:9px 20px;border-radius:10px;cursor:pointer;font-size:.9rem;font-family:'Outfit',sans-serif;font-weight:600;transition:.2s;flex-shrink:0;}
+.search-bar button:hover{background:#9040ff;}
+
+/* LAYOUT */
+.marketplace-layout{display:grid;grid-template-columns:230px 1fr;gap:30px;padding:0 8% 80px;}
+
+/* SIDEBAR FILTROS */
+.filter-sidebar{position:sticky;top:90px;height:fit-content;}
+.filter-block{background:#0d081b;border-radius:18px;padding:22px;border:1px solid rgba(255,255,255,.07);margin-bottom:16px;}
+.filter-block h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;opacity:.5;margin-bottom:14px;}
+.filter-option{display:flex;align-items:center;gap:10px;padding:7px 0;cursor:pointer;border-radius:8px;transition:.2s;}
+.filter-option:hover .fo-label{color:#ccff00;}
+.filter-option input[type=checkbox]{accent-color:#7d2cff;width:15px;height:15px;cursor:pointer;}
+.fo-label{font-size:.9rem;opacity:.8;flex:1;}
+.fo-count{font-size:.75rem;opacity:.45;}
+.filter-option.active .fo-label{color:#ccff00;opacity:1;}
+.cat-pill{display:inline-block;padding:7px 14px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.7);font-size:.82rem;cursor:pointer;margin:4px 4px 4px 0;transition:.2s;font-family:'Outfit',sans-serif;}
+.cat-pill:hover,.cat-pill.active{background:#ccff00;color:#05020f;border-color:#ccff00;font-weight:600;}
+.price-btns{display:flex;flex-direction:column;gap:8px;}
+.price-btn{padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.7);font-size:.85rem;cursor:pointer;text-align:left;font-family:'Outfit',sans-serif;transition:.2s;}
+.price-btn:hover,.price-btn.active{background:rgba(127,44,255,.2);border-color:#7d2cff;color:#b66dff;}
+
+/* RESULTS */
+.results-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;}
+.results-count{font-size:.9rem;opacity:.6;}
+.sort-select{background:#0d081b;border:1px solid rgba(255,255,255,.1);color:white;padding:8px 14px;border-radius:10px;font-size:.85rem;font-family:'Outfit',sans-serif;outline:none;cursor:pointer;}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.resource-card{background:#0d081b;border-radius:20px;border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:.3s;cursor:pointer;}
+.resource-card:hover{transform:translateY(-5px);border-color:rgba(204,255,0,.4);}
+.rc-thumb{height:140px;display:flex;align-items:center;justify-content:center;font-size:2.8rem;border-bottom:1px solid rgba(255,255,255,.06);}
+.rc-body{padding:18px;}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;}
+.rc-title{font-size:.97rem;font-weight:600;flex:1;padding-right:8px;}
+.rc-fav{background:none;border:none;color:rgba(255,255,255,.35);cursor:pointer;font-size:1.1rem;transition:.2s;flex-shrink:0;}
+.rc-fav:hover,.rc-fav.active{color:#ff4d6d;}
+.rc-desc{font-size:.82rem;opacity:.6;line-height:1.4;margin-bottom:12px;}
+.rc-meta{display:flex;justify-content:space-between;align-items:center;}
+.rc-price{font-size:.85rem;font-weight:600;}
+.rc-price.free{color:#ccff00;}
+.rc-price.pro{color:#b66dff;}
+.rc-downloads{font-size:.75rem;opacity:.45;display:flex;align-items:center;gap:4px;}
+.rc-actions{display:flex;gap:8px;margin-top:12px;}
+.btn-download{flex:1;padding:8px;background:#7d2cff;border:none;border-radius:10px;color:white;cursor:pointer;font-size:.82rem;font-weight:600;font-family:'Outfit',sans-serif;transition:.2s;}
+.btn-download:hover{background:#9040ff;}
+.btn-preview{padding:8px 14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:white;cursor:pointer;font-size:.82rem;font-family:'Outfit',sans-serif;transition:.2s;}
+.btn-preview:hover{border-color:#ccff00;color:#ccff00;}
+.badge-tag{display:inline-block;padding:3px 9px;border-radius:20px;font-size:.7rem;font-weight:600;margin-bottom:10px;}
+.badge-free{background:rgba(204,255,0,.12);color:#ccff00;}
+.badge-pro{background:rgba(127,44,255,.18);color:#b66dff;}
+.badge-nuevo{background:rgba(0,201,255,.12);color:#00c9ff;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.3s;}
+.modal-overlay.open{opacity:1;pointer-events:all;}
+.modal-box{background:#0d081b;border-radius:24px;border:1px solid rgba(255,255,255,.1);width:100%;max-width:700px;max-height:90vh;overflow-y:auto;transform:translateY(20px);transition:.3s;}
+.modal-overlay.open .modal-box{transform:translateY(0);}
+.modal-thumb{height:200px;display:flex;align-items:center;justify-content:center;font-size:4rem;border-bottom:1px solid rgba(255,255,255,.07);}
+.modal-body{padding:32px;}
+.modal-title{font-size:1.6rem;font-weight:700;margin-bottom:10px;}
+.modal-desc{opacity:.7;line-height:1.6;margin-bottom:20px;}
+.modal-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:24px;}
+.meta-item{background:rgba(255,255,255,.04);border-radius:12px;padding:14px;text-align:center;}
+.meta-val{font-size:1.1rem;font-weight:700;color:#ccff00;}
+.meta-key{font-size:.75rem;opacity:.5;margin-top:3px;}
+.modal-includes{margin-bottom:24px;}
+.modal-includes h4{font-size:.9rem;font-weight:600;margin-bottom:12px;opacity:.8;}
+.include-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.include-list li{font-size:.88rem;opacity:.7;display:flex;align-items:center;gap:8px;}
+.include-list li::before{content:'✓';color:#ccff00;font-weight:700;}
+.modal-actions{display:flex;gap:12px;}
+.modal-close-btn{position:absolute;top:16px;right:16px;background:rgba(255,255,255,.08);border:none;color:white;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;}
+.modal-box-wrap{position:relative;}
+
+/* TOAST */
+#toast{position:fixed;bottom:28px;right:28px;background:#0d081b;border:1px solid #7d2cff;color:white;padding:11px 20px;border-radius:14px;font-size:.88rem;z-index:9999;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;}
+#toast.show{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+footer{padding:50px 8% 36px;border-top:1px solid rgba(255,255,255,.06);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-size:1.6rem;font-weight:800;color:#b66dff;}
+.footer-links{display:flex;gap:22px;list-style:none;}
+.footer-links a{text-decoration:none;color:rgba(255,255,255,.45);font-size:.86rem;transition:.2s;}
+.footer-links a:hover{color:#ccff00;}
+.footer-copy{color:rgba(255,255,255,.25);font-size:.78rem;text-align:center;margin-top:28px;}
+
+@media(max-width:1050px){.resource-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .marketplace-layout{grid-template-columns:1fr;}
+  .filter-sidebar{position:static;}
+  .resource-grid{grid-template-columns:1fr;}
+  .footer-inner{flex-direction:column;text-align:center;}
+}.logo img{
+    height: 50px;
+    width: auto;
+    display: block;
+}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="bg-glow"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <img src="imagenes/SOFYNE.png" alt="SOFYNE">
+</a>
+  <ul class="nav-links">
+    <li><a href="recursos.html" class="active">Recursos</a></li>
+    <li><a href="ia-tools.html">IA Tools</a></li>
+    <li><a href="precios_sofyne.html">Precios</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+  </ul>
+  <div class="nav-right" id="navRight">
+    <a href="login.html" class="login-btn">Iniciar sesión</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>Marketplace de Recursos</h1>
+  <p>Plantillas, kits, prompts y herramientas para creativos y emprendedores.</p>
+</div>
+
+<div class="search-section">
+  <div class="search-bar">
+    <span style="font-size:1.2rem;opacity:.4;">🔍</span>
+    <input type="text" id="searchInput" placeholder="Buscar recursos, plantillas, prompts..." oninput="filterResources()">
+    <button onclick="filterResources()">Buscar</button>
+  </div>
+</div>
+
+<div class="marketplace-layout">
+  <!-- SIDEBAR FILTROS -->
+  <aside class="filter-sidebar">
+    <div class="filter-block">
+      <h3>Categorías</h3>
+      <div style="display:flex;flex-wrap:wrap;">
+        <button class="cat-pill active" onclick="setCat(this,'all')">Todos</button>
+        <button class="cat-pill" onclick="setCat(this,'branding')">Branding</button>
+        <button class="cat-pill" onclick="setCat(this,'social')">Social Media</button>
+        <button class="cat-pill" onclick="setCat(this,'mockups')">Mockups</button>
+        <button class="cat-pill" onclick="setCat(this,'prompts')">Prompts IA</button>
+        <button class="cat-pill" onclick="setCat(this,'plantillas')">Plantillas</button>
+        <button class="cat-pill" onclick="setCat(this,'guias')">Guías</button>
+      </div>
+    </div>
+    <div class="filter-block">
+      <h3>Precio</h3>
+      <div class="price-btns">
+        <button class="price-btn active" onclick="setPrice(this,'all')">Todos los precios</button>
+        <button class="price-btn" onclick="setPrice(this,'free')">Gratis</button>
+        <button class="price-btn" onclick="setPrice(this,'pro')">Solo Pro</button>
+      </div>
+    </div>
+    <div class="filter-block">
+      <h3>Popularidad</h3>
+      <div class="filter-option"><input type="checkbox" id="f-top" onchange="filterResources()"><label for="f-top" class="fo-label">Más descargados</label></div>
+      <div class="filter-option"><input type="checkbox" id="f-new" onchange="filterResources()"><label for="f-new" class="fo-label">Nuevos</label></div>
+      <div class="filter-option"><input type="checkbox" id="f-fav" onchange="filterResources()"><label for="f-fav" class="fo-label">Mis favoritos</label></div>
+    </div>
+  </aside>
+
+  <!-- GRID DE RECURSOS -->
+  <div>
+    <div class="results-header">
+      <span class="results-count" id="resultsCount">Mostrando 9 recursos</span>
+      <select class="sort-select" onchange="sortResources(this.value)">
+        <option value="popular">Más populares</option>
+        <option value="new">Más nuevos</option>
+        <option value="name">Nombre A-Z</option>
+        <option value="downloads">Más descargados</option>
+      </select>
+    </div>
+    <div class="resource-grid" id="resourceGrid"></div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal-box-wrap" style="position:relative;width:100%;max-width:700px;">
+    <button class="modal-close-btn" onclick="closeModalDirect()">✕</button>
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">SOFYNE</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="ia-tools.html">IA Tools</a></li>
+      <li><a href="precios.html">Precios</a></li>
+      <li><a href="comunidad.html">Comunidad</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">© 2025 SOFYNE. Ideas más inteligentes. Resultados más rápidos.</div>
+</footer>
+
+<script>
+const RESOURCES=[
+  {id:1,title:'Prompt Branding IA',cat:'prompts',price:'free',icon:'🎯',desc:'20 prompts especializados para construir identidades de marca poderosas con IA.',downloads:4820,isNew:false,includes:['20 prompts listos para usar','Guía de aplicación','Compatible con ChatGPT y Claude']},
+  {id:2,title:'Kit de Identidad Visual',cat:'branding',price:'pro',icon:'🖼️',desc:'Pack completo con plantillas Figma + guía de uso para marcas profesionales.',downloads:3200,isNew:false,includes:['Plantillas Figma editables','Guía de marca PDF','Paletas de color']},
+  {id:3,title:'Pack Redes Sociales',cat:'social',price:'pro',icon:'📱',desc:'60 plantillas para Instagram, TikTok y LinkedIn editables en Canva.',downloads:5600,isNew:false,includes:['60 plantillas Canva','Formatos Stories, Posts, Reels','3 estilos visuales']},
+  {id:4,title:'Mockups Premium',cat:'mockups',price:'pro',icon:'💻',desc:'50 mockups de dispositivos y productos en alta resolución para tus presentaciones.',downloads:2800,isNew:false,includes:['50 mockups PSD','Mockups de móvil, tablet y desktop','Fondos transparentes']},
+  {id:5,title:'Plantillas Canva Business',cat:'plantillas',price:'free',icon:'✏️',desc:'30 plantillas de presentación empresarial para Canva con diseño profesional.',downloads:6100,isNew:true,includes:['30 slides editables','Estilos claro y oscuro','Iconos incluidos']},
+  {id:6,title:'Guía Estratégica de Marca',cat:'guias',price:'free',icon:'📖',desc:'Manual completo de 40 páginas para construir y posicionar tu marca en el mercado.',downloads:3900,isNew:false,includes:['PDF de 40 páginas','Ejercicios prácticos','Plantilla de brand book']},
+  {id:7,title:'Prompts Marketing Digital',cat:'prompts',price:'pro',icon:'📢',desc:'50 prompts de marketing para generar copies, estrategias y campañas con IA.',downloads:2200,isNew:true,includes:['50 prompts segmentados','Por plataforma y objetivo','Ejemplos de output reales']},
+  {id:8,title:'Kit Logotipos Minimalistas',cat:'branding',price:'pro',icon:'✦',desc:'100 formas vectoriales para construir logotipos únicos y minimalistas.',downloads:1800,isNew:true,includes:['100 vectores SVG/AI','Guía de composición','Licencia comercial']},
+  {id:9,title:'Plantillas Newsletter',cat:'plantillas',price:'free',icon:'📬',desc:'15 diseños de newsletter para Mailchimp y Klaviyo listos para personalizar.',downloads:4100,isNew:false,includes:['15 plantillas HTML','Responsive mobile','Dark y light mode']},
+];
+
+let currentCat='all';
+let currentPrice='all';
+let favorites=JSON.parse(localStorage.getItem('sofyne_favs')||'[]');
+
+function renderResources(){
+  const q=document.getElementById('searchInput').value.toLowerCase();
+  const f_fav=document.getElementById('f-fav').checked;
+  let list=RESOURCES.filter(r=>{
+    const matchCat=currentCat==='all'||r.cat===currentCat;
+    const matchPrice=currentPrice==='all'||r.price===currentPrice;
+    const matchQ=!q||(r.title.toLowerCase().includes(q)||r.desc.toLowerCase().includes(q)||r.cat.includes(q));
+    const matchFav=!f_fav||favorites.includes(r.id);
+    return matchCat&&matchPrice&&matchQ&&matchFav;
+  });
+  document.getElementById('resultsCount').textContent=`Mostrando ${list.length} recursos`;
+  document.getElementById('resourceGrid').innerHTML=list.map(r=>`
+    <div class="resource-card" data-id="${r.id}">
+      <div class="rc-thumb" style="background:linear-gradient(135deg,rgba(${r.price==='free'?'204,255,0':'127,44,255'},.12),rgba(5,2,15,.8));">${r.icon}</div>
+      <div class="rc-body">
+        ${r.isNew?'<span class="badge-tag badge-nuevo">Nuevo</span>':''}
+        <div class="rc-top">
+          <div class="rc-title">${r.title}</div>
+          <button class="rc-fav ${favorites.includes(r.id)?'active':''}" onclick="event.stopPropagation();toggleFav(${r.id},this)">♥</button>
+        </div>
+        <div class="rc-desc">${r.desc}</div>
+        <div class="rc-meta">
+          <span class="rc-price ${r.price}">${r.price==='free'?'Gratis':'Pro'}</span>
+          <span class="rc-downloads">⬇ ${r.downloads.toLocaleString()}</span>
+        </div>
+        <div class="rc-actions">
+          <button class="btn-download" onclick="event.stopPropagation();downloadResource(${r.id})">${r.price==='free'?'Descargar gratis':'Descargar con Pro'}</button>
+          <button class="btn-preview" onclick="event.stopPropagation();openModal(${r.id})">Vista previa</button>
+        </div>
+      </div>
+    </div>`).join('');
+}
+
+function filterResources(){renderResources();}
+function sortResources(v){
+  if(v==='name')RESOURCES.sort((a,b)=>a.title.localeCompare(b.title));
+  else if(v==='downloads')RESOURCES.sort((a,b)=>b.downloads-a.downloads);
+  else if(v==='new')RESOURCES.sort((a,b)=>b.isNew-a.isNew);
+  else RESOURCES.sort((a,b)=>b.downloads-a.downloads);
+  renderResources();
+}
+function setCat(el,cat){document.querySelectorAll('.cat-pill').forEach(b=>b.classList.remove('active'));el.classList.add('active');currentCat=cat;renderResources();}
+function setPrice(el,p){document.querySelectorAll('.price-btn').forEach(b=>b.classList.remove('active'));el.classList.add('active');currentPrice=p;renderResources();}
+function toggleFav(id,btn){
+  if(favorites.includes(id)){favorites=favorites.filter(f=>f!==id);btn.classList.remove('active');toast('Eliminado de favoritos');}
+  else{favorites.push(id);btn.classList.add('active');toast('❤️ Añadido a favoritos');}
+  localStorage.setItem('sofyne_favs',JSON.stringify(favorites));
+}
+function downloadResource(id){
+  const r=RESOURCES.find(x=>x.id===id);
+  const u=JSON.parse(localStorage.getItem('sofyne_user')||'null');
+  if(r.price==='pro'&&!u){toast('🔒 Necesitas plan Pro. ¡Regístrate gratis!');setTimeout(()=>location.href='login.html',1500);return;}
+  toast(`⬇️ Descargando "${r.title}"...`);
+}
+function openModal(id){
+  const r=RESOURCES.find(x=>x.id===id);
+  document.getElementById('modalBox').innerHTML=`
+    <div class="modal-thumb" style="background:linear-gradient(135deg,rgba(${r.price==='free'?'204,255,0':'127,44,255'},.15),rgba(5,2,15,.9));">${r.icon}</div>
+    <div class="modal-body">
+      <div style="margin-bottom:8px;"><span class="badge-tag ${r.price==='free'?'badge-free':'badge-pro'}">${r.price==='free'?'Gratis':'Pro'}</span>${r.isNew?'<span class="badge-tag badge-nuevo" style="margin-left:6px;">Nuevo</span>':''}</div>
+      <div class="modal-title">${r.title}</div>
+      <div class="modal-desc">${r.desc}</div>
+      <div class="modal-meta">
+        <div class="meta-item"><div class="meta-val">${r.price==='free'?'Gratis':'Pro'}</div><div class="meta-key">Precio</div></div>
+        <div class="meta-item"><div class="meta-val">${r.downloads.toLocaleString()}</div><div class="meta-key">Descargas</div></div>
+        <div class="meta-item"><div class="meta-val">${r.includes.length}</div><div class="meta-key">Archivos</div></div>
+      </div>
+      <div class="modal-includes">
+        <h4>Incluye:</h4>
+        <ul class="include-list">${r.includes.map(i=>`<li>${i}</li>`).join('')}</ul>
+      </div>
+      <div class="modal-actions">
+        <button class="primary-btn" onclick="downloadResource(${r.id})" style="flex:1;">${r.price==='free'?'Descargar gratis':'Obtener con Pro'}</button>
+        <button class="btn-preview" onclick="toggleFav(${r.id},document.querySelector('.rc-fav[data-modal]'))" style="padding:12px 18px;">♥ Guardar</button>
+      </div>
+    </div>`;
+  document.getElementById('modalOverlay').classList.add('open');
+}
+function closeModal(e){if(e.target.id==='modalOverlay')closeModalDirect();}
+function closeModalDirect(){document.getElementById('modalOverlay').classList.remove('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModalDirect();});
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  renderResources();
+  const u=JSON.parse(localStorage.getItem('sofyne_user')||'null');
+  if(u){const nr=document.getElementById('navRight');nr.innerHTML=`<div style="display:flex;align-items:center;gap:10px;font-size:.9rem;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7d2cff,#ccff00);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.7rem;">${u.initials}</div><span style="opacity:.8;">${u.name}</span><button onclick="localStorage.removeItem('sofyne_user');location.reload()" style="background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.8rem;">Salir</button></div>`;}
+});
+</script>
+</body>
+</html>

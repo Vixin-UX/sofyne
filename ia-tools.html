@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA Tools — SOFYNE</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;scroll-behavior:smooth;}
+body{background:#05020f;color:white;overflow-x:hidden;}
+.bg-glow{position:fixed;width:900px;height:900px;background:radial-gradient(circle,#6f00ff 0%,transparent 70%);opacity:.2;top:-300px;right:-250px;z-index:-1;pointer-events:none;}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;position:sticky;top:0;background:rgba(5,2,15,.92);backdrop-filter:blur(12px);z-index:999;border-bottom:1px solid rgba(255,255,255,.05);}
+.logo{font-size:1.8rem;font-weight:800;color:#b66dff;text-decoration:none;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.75);transition:.25s;font-size:.95rem;}
+.nav-links a:hover,.nav-links a.active{color:#ccff00;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.login-btn{padding:10px 22px;border:none;border-radius:30px;background:#7d2cff;color:white;cursor:pointer;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-block;transition:.2s;}
+.login-btn:hover{background:#9040ff;}
+
+/* PAGE */
+.page-header{padding:60px 8% 10px;}
+.page-header h1{font-size:2.8rem;font-weight:800;margin-bottom:10px;}
+.page-header p{opacity:.6;font-size:1rem;}
+
+/* TOOL LAYOUT */
+.tool-layout{display:grid;grid-template-columns:1fr 320px;gap:28px;padding:40px 8% 80px;}
+
+/* MAIN TOOL */
+.tool-main{}
+.tool-card{background:#0d081b;border-radius:22px;padding:32px;border:1px solid rgba(255,255,255,.08);margin-bottom:22px;}
+.tool-card h3{font-size:1.05rem;font-weight:600;margin-bottom:20px;opacity:.8;}
+
+/* MODE SELECTOR */
+.mode-tabs{display:flex;gap:8px;margin-bottom:28px;flex-wrap:wrap;}
+.mode-tab{padding:9px 18px;border-radius:20px;border:1px solid rgba(255,255,255,.1);background:transparent;color:rgba(255,255,255,.65);cursor:pointer;font-size:.88rem;font-family:'Outfit',sans-serif;transition:.2s;}
+.mode-tab:hover,.mode-tab.active{background:#ccff00;color:#05020f;border-color:#ccff00;font-weight:600;}
+
+/* PROMPT AREA */
+.prompt-area{width:100%;min-height:140px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:18px;color:white;font-size:.97rem;font-family:'Outfit',sans-serif;resize:vertical;line-height:1.6;outline:none;transition:.2s;}
+.prompt-area:focus{border-color:#7d2cff;}
+.prompt-suggestions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;margin-bottom:18px;}
+.suggestion-chip{padding:6px 14px;background:rgba(127,44,255,.12);border:1px solid rgba(127,44,255,.25);border-radius:20px;font-size:.8rem;color:#b66dff;cursor:pointer;transition:.2s;}
+.suggestion-chip:hover{background:rgba(127,44,255,.25);color:white;}
+
+.generate-row{display:flex;gap:12px;align-items:center;}
+.btn-generate{padding:13px 32px;background:#ccff00;border:none;border-radius:40px;color:#05020f;font-weight:700;cursor:pointer;font-size:.95rem;font-family:'Outfit',sans-serif;transition:.2s;display:flex;align-items:center;gap:8px;}
+.btn-generate:hover{background:#d9ff33;transform:translateY(-1px);}
+.btn-generate.loading{opacity:.7;pointer-events:none;}
+.gen-options{display:flex;gap:10px;flex-wrap:wrap;}
+.gen-opt{padding:9px 16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:10px;color:rgba(255,255,255,.7);cursor:pointer;font-size:.82rem;font-family:'Outfit',sans-serif;transition:.2s;}
+.gen-opt:hover{border-color:#ccff00;color:#ccff00;}
+.gen-opt.active{background:rgba(204,255,0,.1);border-color:#ccff00;color:#ccff00;}
+
+/* RESULT BOX */
+.result-box{background:rgba(127,44,255,.07);border:1px solid rgba(127,44,255,.2);border-radius:16px;padding:24px;min-height:140px;position:relative;transition:.3s;display:none;}
+.result-box.visible{display:block;}
+.result-box.generating{background:rgba(127,44,255,.04);}
+.result-label{font-size:.75rem;text-transform:uppercase;letter-spacing:.1em;color:#b66dff;margin-bottom:12px;display:flex;align-items:center;gap:6px;}
+.result-text{font-size:.97rem;line-height:1.7;color:rgba(255,255,255,.9);}
+.result-actions{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap;}
+.act-btn{padding:7px 16px;border-radius:20px;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.7);cursor:pointer;font-size:.82rem;font-family:'Outfit',sans-serif;transition:.2s;display:flex;align-items:center;gap:6px;}
+.act-btn:hover{border-color:#ccff00;color:#ccff00;}
+.act-btn.copied{border-color:#ccff00;color:#ccff00;}
+.typing-cursor{display:inline-block;width:2px;height:1em;background:#b66dff;margin-left:2px;animation:blink .7s infinite;}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0}}
+
+/* SIDEBAR */
+.tool-sidebar{}
+.sidebar-widget{background:#0d081b;border-radius:18px;padding:20px;border:1px solid rgba(255,255,255,.07);margin-bottom:16px;}
+.sidebar-widget h3{font-size:.82rem;text-transform:uppercase;letter-spacing:.12em;opacity:.5;margin-bottom:14px;}
+
+/* HISTORY */
+.history-list{display:flex;flex-direction:column;gap:8px;max-height:320px;overflow-y:auto;}
+.history-list::-webkit-scrollbar{width:4px;}
+.history-list::-webkit-scrollbar-track{background:transparent;}
+.history-list::-webkit-scrollbar-thumb{background:#3a2060;border-radius:4px;}
+.history-item{background:rgba(255,255,255,.04);border-radius:10px;padding:11px 13px;cursor:pointer;transition:.2s;border:1px solid transparent;}
+.history-item:hover{border-color:rgba(127,44,255,.3);background:rgba(127,44,255,.08);}
+.hi-prompt{font-size:.82rem;opacity:.7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:5px;}
+.hi-result{font-size:.78rem;opacity:.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.hi-time{font-size:.7rem;opacity:.35;margin-top:4px;}
+.history-empty{font-size:.85rem;opacity:.4;text-align:center;padding:20px 0;}
+
+/* STATS */
+.stat-row{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.stat-row:last-child{border-bottom:none;}
+.stat-name{font-size:.85rem;opacity:.6;}
+.stat-val{font-size:.9rem;font-weight:600;color:#ccff00;}
+
+/* TIPS */
+.tip-list{display:flex;flex-direction:column;gap:10px;}
+.tip{font-size:.82rem;opacity:.65;line-height:1.4;padding-left:14px;position:relative;}
+.tip::before{content:'💡';position:absolute;left:0;font-size:.8rem;}
+
+/* EXPORT MODAL */
+.export-overlay{position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px;opacity:0;pointer-events:none;transition:.3s;}
+.export-overlay.open{opacity:1;pointer-events:all;}
+.export-box{background:#0d081b;border-radius:20px;border:1px solid rgba(255,255,255,.1);padding:32px;width:100%;max-width:460px;}
+.export-box h3{font-size:1.3rem;margin-bottom:18px;}
+.export-options{display:flex;flex-direction:column;gap:10px;margin-bottom:22px;}
+.export-opt{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.04);border-radius:12px;border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:.2s;}
+.export-opt:hover{border-color:#ccff00;}
+.export-opt .eo-icon{font-size:1.4rem;}
+.export-opt .eo-label{font-size:.9rem;font-weight:600;}
+.export-opt .eo-sub{font-size:.78rem;opacity:.5;margin-top:2px;}
+.export-close{width:100%;padding:11px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:12px;color:white;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.9rem;transition:.2s;}
+.export-close:hover{background:rgba(255,255,255,.1);}
+.logo img{
+    height: 50px;
+    width: auto;
+    display: block;
+}
+/* TOAST */
+#toast{position:fixed;bottom:28px;right:28px;background:#0d081b;border:1px solid #7d2cff;color:white;padding:11px 20px;border-radius:14px;font-size:.88rem;z-index:9999;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;}
+#toast.show{opacity:1;transform:translateY(0);}
+
+/* FOOTER */
+footer{padding:50px 8% 36px;border-top:1px solid rgba(255,255,255,.06);}
+.footer-inner{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:20px;}
+.footer-logo{font-size:1.6rem;font-weight:800;color:#b66dff;}
+.footer-links{display:flex;gap:22px;list-style:none;}
+.footer-links a{text-decoration:none;color:rgba(255,255,255,.45);font-size:.86rem;transition:.2s;}
+.footer-links a:hover{color:#ccff00;}
+.footer-copy{color:rgba(255,255,255,.25);font-size:.78rem;text-align:center;margin-top:28px;}
+
+@media(max-width:1050px){.tool-layout{grid-template-columns:1fr;}}
+@media(max-width:900px){.nav-links{display:none;}.footer-inner{flex-direction:column;text-align:center;}}
+</style>
+</head>
+<body>
+<div id="toast"></div>
+<div class="bg-glow"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <img src="imagenes/SOFYNE.png" alt="SOFYNE">
+</a>
+  <ul class="nav-links">
+    <li><a href="recursos.html">Recursos</a></li>
+    <li><a href="ia-tools.html" class="active">IA Tools</a></li>
+    <li><a href="precios_sofyne.html">Precios</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+  </ul>
+  <div class="nav-right" id="navRight">
+    <a href="login.html" class="login-btn">Iniciar sesión</a>
+  </div>
+</nav>
+
+<div class="page-header">
+  <h1>🧠 Generador Creativo IA</h1>
+  <p>Describe tu proyecto y obtén ideas, conceptos y estrategias en segundos.</p>
+</div>
+
+<div class="tool-layout">
+  <div class="tool-main">
+    <div class="tool-card">
+      <h3>Modo de generación</h3>
+      <div class="mode-tabs">
+        <button class="mode-tab active" onclick="setMode(this,'branding')">🎨 Branding</button>
+        <button class="mode-tab" onclick="setMode(this,'marketing')">📢 Marketing</button>
+        <button class="mode-tab" onclick="setMode(this,'contenido')">✍️ Contenido</button>
+        <button class="mode-tab" onclick="setMode(this,'estrategia')">🎯 Estrategia</button>
+        <button class="mode-tab" onclick="setMode(this,'nombre')">💡 Nombre de marca</button>
+        <button class="mode-tab" onclick="setMode(this,'prompt')">🤖 Mega-Prompt</button>
+      </div>
+
+      <textarea class="prompt-area" id="promptInput" placeholder="Describe tu proyecto con detalle... (empresa, sector, público objetivo, estilo deseado)"></textarea>
+      <div class="prompt-suggestions" id="suggestionsRow"></div>
+
+      <div class="generate-row">
+        <button class="btn-generate" id="btnGenerate" onclick="generateIdea()">
+          <span>✨</span> Generar idea
+        </button>
+        <div class="gen-options">
+          <button class="gen-opt active" id="opt-largo" onclick="toggleOpt(this,'largo')">Respuesta larga</button>
+          <button class="gen-opt" id="opt-corto" onclick="toggleOpt(this,'corto')">Respuesta corta</button>
+          <button class="gen-opt" id="opt-lista" onclick="toggleOpt(this,'lista')">En lista</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="result-box" id="resultBox">
+      <div class="result-label">✨ Idea generada</div>
+      <div class="result-text" id="resultText"></div>
+      <div class="result-actions">
+        <button class="act-btn" id="btnCopy" onclick="copyResult()">📋 Copiar</button>
+        <button class="act-btn" onclick="regenerate()">🔄 Regenerar</button>
+        <button class="act-btn" onclick="openExport()">⬇️ Exportar</button>
+        <button class="act-btn" onclick="shareResult()">🔗 Compartir</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIDEBAR -->
+  <aside class="tool-sidebar">
+    <div class="sidebar-widget">
+      <h3>📋 Historial</h3>
+      <div class="history-list" id="historyList">
+        <div class="history-empty">Genera tu primera idea para verla aquí.</div>
+      </div>
+    </div>
+    <div class="sidebar-widget">
+      <h3>📊 Tu actividad</h3>
+      <div class="stat-row"><span class="stat-name">Ideas generadas</span><span class="stat-val" id="statTotal">0</span></div>
+      <div class="stat-row"><span class="stat-name">Modo favorito</span><span class="stat-val" id="statMode">—</span></div>
+      <div class="stat-row"><span class="stat-name">Copiadas</span><span class="stat-val" id="statCopied">0</span></div>
+    </div>
+    <div class="sidebar-widget">
+      <h3>💡 Consejos</h3>
+      <div class="tip-list">
+        <div class="tip">Sé específico sobre tu sector y público objetivo.</div>
+        <div class="tip">Menciona el estilo visual que buscas (minimalista, futurista, orgánico...).</div>
+        <div class="tip">Incluye 2-3 palabras clave que definan tu marca.</div>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- EXPORT MODAL -->
+<div class="export-overlay" id="exportOverlay" onclick="if(event.target.id==='exportOverlay')closeExport()">
+  <div class="export-box">
+    <h3>Exportar resultado</h3>
+    <div class="export-options">
+      <div class="export-opt" onclick="exportAs('txt')"><div class="eo-icon">📄</div><div><div class="eo-label">Texto plano (.txt)</div><div class="eo-sub">Simple y compatible con todo</div></div></div>
+      <div class="export-opt" onclick="exportAs('md')"><div class="eo-icon">📝</div><div><div class="eo-label">Markdown (.md)</div><div class="eo-sub">Para Notion, Obsidian, GitHub</div></div></div>
+      <div class="export-opt" onclick="exportAs('copy')"><div class="eo-icon">📋</div><div><div class="eo-label">Copiar al portapapeles</div><div class="eo-sub">Listo para pegar en cualquier lugar</div></div></div>
+    </div>
+    <button class="export-close" onclick="closeExport()">Cancelar</button>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">SOFYNE</div>
+    <ul class="footer-links">
+      <li><a href="index.html">Inicio</a></li>
+      <li><a href="recursos.html">Recursos</a></li>
+      <li><a href="precios.html">Precios</a></li>
+      <li><a href="comunidad.html">Comunidad</a></li>
+    </ul>
+  </div>
+  <div class="footer-copy">© 2025 SOFYNE. Ideas más inteligentes. Resultados más rápidos.</div>
+</footer>
+
+<script>
+const IDEAS={
+  branding:["Desarrollar una identidad visual cyberpunk para una startup tecnológica: paleta neón (violeta #7d2cff, lima #ccff00) sobre negro profundo. Tipografía geométrica sin serifa. Logotipo abstracto inspirado en circuitos neuronales. Tono: innovador, disruptivo, aspiracional.","Crear una marca minimalista para una empresa de sostenibilidad: colores tierra (verde salvia, beige cálido, carbón). Tipografía humanista, formas orgánicas. Logotipo basado en hojas o raíces. Storytelling centrado en impacto positivo.","Diseñar branding premium para una agencia creativa: sistema modular en blanco y negro con un acento dorado. Tipografía editorial con serif clásico. Sistema de grids y patrones geométricos para aplicaciones."],
+  marketing:["Estrategia de lanzamiento en redes sociales para app fintech: Semana 1 teaser con contadores, Semana 2 features reveal en Reels + carruseles educativos, Semana 3 testimoniales + caso de uso, Semana 4 lanzamiento con sorteo. Meta: 10K seguidores orgánicos en 30 días.","Campaña de contenido para Instagram de marca de café artesanal: 3 pilares de contenido — proceso (detrás de cámaras), cultura (rituales del café), comunidad (historias de clientes). Posting: lunes/miércoles/viernes. Estética: moody, cálida, cinematográfica.","Plan de email marketing para SaaS B2B: secuencia de 7 emails de onboarding, newsletter semanal con casos de uso, campaña de reactivación mensual. Tasa apertura objetivo: 35%. Herramienta: Klaviyo o ActiveCampaign."],
+  contenido:["Serie de 12 posts educativos para LinkedIn sobre productividad creativa: carruseles de 7-8 slides con insights accionables, un framework propio y CTA para descargar recurso gratuito. Tone of voice: experto accesible, sin jerga.","Guion de video YouTube (8-12 min) sobre tendencias de diseño 2025: gancho en primeros 15 segundos, 5 tendencias con ejemplos visuales, análisis de por qué funcionan, aplicación práctica para el espectador. SEO: título + descripción optimizados.","Pack de 30 ideas de contenido para TikTok de marca personal de diseñador: tutoriales rápidos (proceso de diseño en 60s), antes/después, errores comunes, herramientas favoritas, day-in-the-life. Mix: 60% educativo, 30% entretenimiento, 10% promotional."],
+  estrategia:["Estrategia de posicionamiento para agencia de diseño freelance: nicho en startups de salud y bienestar. Diferenciador: proceso de investigación UX antes de diseño. Precio premium justificado. Canales: LinkedIn + referidos. Objetivo: 5 clientes recurrentes en 6 meses.","Plan de crecimiento para plataforma digital B2C: 3 fases — validación (meses 1-3, 100 usuarios activos), traction (meses 4-9, 1K usuarios, primer ingreso), scale (mes 10+, modelo de suscripción, community flywheel).","Roadmap de producto para herramienta creativa: Q1 core features + beta cerrada, Q2 lanzamiento público + plan free, Q3 plan Pro + integraciones, Q4 API + marketplace de templates."],
+  nombre:["Nombres para agencia de marketing digital enfocada en IA: NEXAI (fusión Next + AI), Lumind (luminoso + mind), Voxar (voz + radar), Syntho (síntesis creativa), Aethon (mitología: viento del amanecer). Todos cortos, únicos, dominio .io disponible.","Nombres para marca de bienestar y mindfulness: Serenova, Pausify, Zenti (zen + senti), Aura&Co, Calmo. Estilo: palabras inventadas con raíz semántica real, sonoridad suave, fácil de pronunciar en inglés y español.","Nombres para startup de finanzas personales para Millennials: Cashly, Flipr, Fundi, Monzo-like: Nunca (nueva era), Kero (dinero kero = quiero). Criterios: memorable, < 7 letras, rima en redes sociales."],
+  prompt:["MEGA-PROMPT BRANDING: Eres un director creativo de una agencia top-tier. Tu cliente es [EMPRESA] del sector [SECTOR] dirigida a [PÚBLICO]. Crea: 1) Propuesta de valor en 1 frase, 2) Paleta de 5 colores con hex y nombre semántico, 3) 2 opciones de tipografía (display + cuerpo), 4) 3 conceptos de logotipo descritos visualmente, 5) Tono de voz con 5 palabras que lo definen y 3 ejemplos de copy. Formato: estructurado, profesional, listo para presentar al cliente.","MEGA-PROMPT ESTRATEGIA DE CONTENIDO: Actúa como estratega de contenido senior. Para la marca [MARCA] en el nicho [NICHO]: diseña una estrategia de 90 días incluyendo: pilares de contenido (3-4), mix de formatos por plataforma, frecuencia de publicación, métricas KPI, 10 ideas de contenido piloto y un calendario de las primeras 2 semanas. Basa las recomendaciones en tendencias actuales de [AÑO].","MEGA-PROMPT NAMING + TAGLINE: Genera 10 nombres de marca para [DESCRIPCIÓN DEL NEGOCIO]. Para cada nombre: etimología o lógica detrás del nombre, disponibilidad probable de dominio .com, tagline de 5-7 palabras, y potencial de branding visual (qué imagen evoca). Prioriza nombres que sean: memorables, únicos, fáciles de pronunciar en español e inglés, y sin connotaciones negativas."],
+};
+
+const SUGGESTIONS={
+  branding:['Startup tecnológica minimalista','Marca de lujo sostenible','App fintech para jóvenes','Agencia creativa digital'],
+  marketing:['Lanzamiento en Instagram','Campaña Black Friday','Email marketing B2B','Estrategia TikTok'],
+  contenido:['Serie educativa LinkedIn','Ideas para YouTube','30 posts para Instagram','Guion para podcast'],
+  estrategia:['Posicionamiento freelance','Plan de crecimiento SaaS','Roadmap de producto','Estrategia go-to-market'],
+  nombre:['App de productividad','Marca de bienestar','Plataforma educativa','Startup de IA'],
+  prompt:['Branding completo','Estrategia de contenido','Análisis de competencia','Plan de marketing 90 días'],
+};
+
+let currentMode='branding';
+let currentResult='';
+let outputStyle='largo';
+let history=JSON.parse(localStorage.getItem('sofyne_ia_history')||'[]');
+let stats=JSON.parse(localStorage.getItem('sofyne_ia_stats')||'{"total":0,"copies":0,"mode":"—"}');
+
+function setMode(el,mode){
+  document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+  currentMode=mode;
+  renderSuggestions();
+  const placeholders={branding:'Ej: Startup de tecnología sostenible para millennials, estilo minimalista...',marketing:'Ej: Lanzamiento de app de meditación para adultos jóvenes...',contenido:'Ej: Marca personal de diseñador UX, audiencia de startups tech...',estrategia:'Ej: Plataforma SaaS de gestión de proyectos, mercado hispanohablante...',nombre:'Ej: Startup de finanzas personales con IA, tono amigable y moderno...',prompt:'Ej: Branding completo para empresa de consultoría tecnológica...'};
+  document.getElementById('promptInput').placeholder=placeholders[mode]||'Describe tu proyecto...';
+}
+
+function renderSuggestions(){
+  const row=document.getElementById('suggestionsRow');
+  const s=SUGGESTIONS[currentMode]||[];
+  row.innerHTML=s.map(t=>`<button class="suggestion-chip" onclick="useSuggestion('${t}')">${t}</button>`).join('');
+}
+
+function useSuggestion(text){document.getElementById('promptInput').value=text;document.getElementById('promptInput').focus();}
+
+function toggleOpt(el,val){
+  document.querySelectorAll('.gen-opt').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  outputStyle=val;
+}
+
+async function generateIdea(){
+  const prompt=document.getElementById('promptInput').value.trim();
+  if(!prompt){toast('✍️ Escribe algo antes de generar');return;}
+  const btn=document.getElementById('btnGenerate');
+  btn.classList.add('loading');
+  btn.innerHTML='<span>⏳</span> Generando...';
+  const rb=document.getElementById('resultBox');
+  const rt=document.getElementById('resultText');
+  rb.style.display='block';rb.classList.add('visible');
+  rt.innerHTML='<span class="typing-cursor"></span>';
+  await new Promise(r=>setTimeout(r,800));
+  const pool=IDEAS[currentMode]||IDEAS.branding;
+  let result=pool[Math.floor(Math.random()*pool.length)];
+  if(outputStyle==='corto')result=result.split('.').slice(0,2).join('.')+'.';
+  if(outputStyle==='lista')result='• '+result.replace(/,\s*/g,'\n• ');
+  currentResult=result;
+  await typeWriter(rt,result);
+  btn.classList.remove('loading');
+  btn.innerHTML='<span>✨</span> Generar idea';
+  addToHistory(prompt,result);
+  updateStats();
+}
+
+function typeWriter(el,text){
+  return new Promise(resolve=>{
+    let i=0;el.innerHTML='';
+    const interval=setInterval(()=>{
+      el.innerHTML=text.slice(0,i).replace(/\n/g,'<br>')+'<span class="typing-cursor"></span>';
+      i++;
+      if(i>text.length){el.innerHTML=text.replace(/\n/g,'<br>');clearInterval(interval);resolve();}
+    },12);
+  });
+}
+
+function regenerate(){document.getElementById('promptInput').dispatchEvent(new Event('input'));generateIdea();}
+
+function copyResult(){
+  if(!currentResult)return;
+  navigator.clipboard.writeText(currentResult).then(()=>{
+    const btn=document.getElementById('btnCopy');
+    btn.textContent='✅ Copiado';btn.classList.add('copied');
+    stats.copies++;localStorage.setItem('sofyne_ia_stats',JSON.stringify(stats));
+    updateStats();
+    setTimeout(()=>{btn.textContent='📋 Copiar';btn.classList.remove('copied');},2000);
+  });
+}
+
+function shareResult(){toast('🔗 Enlace de resultado copiado');}
+
+function openExport(){if(currentResult)document.getElementById('exportOverlay').classList.add('open');}
+function closeExport(){document.getElementById('exportOverlay').classList.remove('open');}
+function exportAs(type){
+  if(type==='copy'){navigator.clipboard.writeText(currentResult);toast('📋 Copiado al portapapeles');}
+  else{const blob=new Blob([currentResult],{type:'text/plain'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`sofyne-idea.${type}`;a.click();toast(`⬇️ Descargado como .${type}`);}
+  closeExport();
+}
+
+function addToHistory(prompt,result){
+  const item={prompt,result:result.slice(0,80)+'...',time:new Date().toLocaleTimeString('es',{hour:'2-digit',minute:'2-digit'})};
+  history.unshift(item);
+  if(history.length>20)history.pop();
+  localStorage.setItem('sofyne_ia_history',JSON.stringify(history));
+  renderHistory();
+}
+
+function renderHistory(){
+  const el=document.getElementById('historyList');
+  if(history.length===0){el.innerHTML='<div class="history-empty">Genera tu primera idea para verla aquí.</div>';return;}
+  el.innerHTML=history.slice(0,10).map((h,i)=>`
+    <div class="history-item" onclick="loadFromHistory(${i})">
+      <div class="hi-prompt">${h.prompt}</div>
+      <div class="hi-result">${h.result}</div>
+      <div class="hi-time">${h.time}</div>
+    </div>`).join('');
+}
+
+function loadFromHistory(i){
+  const h=history[i];
+  document.getElementById('promptInput').value=h.prompt;
+  const rt=document.getElementById('resultText');
+  const rb=document.getElementById('resultBox');
+  const fullResult=history[i].result.endsWith('...')?history[i].result.slice(0,-3):history[i].result;
+  currentResult=fullResult;
+  rt.innerHTML=fullResult.replace(/\n/g,'<br>');
+  rb.classList.add('visible');rb.style.display='block';
+}
+
+function updateStats(){
+  document.getElementById('statTotal').textContent=history.length;
+  document.getElementById('statCopied').textContent=stats.copies;
+  const modes={'branding':'🎨 Branding','marketing':'📢 Marketing','contenido':'✍️ Contenido','estrategia':'🎯 Estrategia','nombre':'💡 Nombre','prompt':'🤖 Mega-Prompt'};
+  document.getElementById('statMode').textContent=modes[currentMode]||'—';
+}
+
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+
+window.addEventListener('DOMContentLoaded',()=>{
+  renderSuggestions();
+  renderHistory();
+  updateStats();
+  const u=JSON.parse(localStorage.getItem('sofyne_user')||'null');
+  if(u){const nr=document.getElementById('navRight');nr.innerHTML=`<div style="display:flex;align-items:center;gap:10px;font-size:.9rem;"><div style="width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,#7d2cff,#ccff00);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.7rem;">${u.initials}</div><span style="opacity:.8;">${u.name}</span><button onclick="localStorage.removeItem('sofyne_user');location.reload()" style="background:none;border:1px solid rgba(255,255,255,.2);color:rgba(255,255,255,.6);padding:6px 14px;border-radius:20px;cursor:pointer;font-size:.8rem;">Salir</button></div>`;}
+});
+</script>
+</body>
+</html>

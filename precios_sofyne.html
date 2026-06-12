@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOFYNE - Precios</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+    
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;scroll-behavior:smooth;}
+body{background:#05020f;color:white;overflow-x:hidden;}
+.bg-glow{position:fixed;width:900px;height:900px;background:radial-gradient(circle,#6f00ff 0%,transparent 70%);opacity:.25;top:-300px;right:-250px;z-index:-1;pointer-events:none;}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;position:sticky;top:0;background:rgba(5,2,15,.92);backdrop-filter:blur(12px);z-index:999;border-bottom:1px solid rgba(255,255,255,.05);}
+.logo{font-size:1.8rem;font-weight:800;color:#b66dff;text-decoration:none;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.75);transition:.25s;font-size:.95rem;}
+.nav-links a:hover,.nav-links a.active{color:#ccff00;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.login-btn{padding:10px 22px;border:none;border-radius:30px;background:#7d2cff;color:white;cursor:pointer;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-block;transition:.2s;}
+.login-btn:hover{background:#9040ff;}
+.primary-btn{padding:14px 28px;border:none;border-radius:40px;background:#ccff00;font-weight:700;cursor:pointer;color:#05020f;font-family:'Outfit',sans-serif;font-size:.95rem;transition:.2s;text-decoration:none;display:inline-block;}
+.primary-btn:hover{background:#d9ff33;transform:translateY(-1px);}
+.secondary-btn{padding:14px 28px;border-radius:40px;border:1px solid #7d2cff;background:transparent;color:white;cursor:pointer;font-family:'Outfit',sans-serif;font-size:.95rem;transition:.2s;text-decoration:none;display:inline-block;}
+.secondary-btn:hover{border-color:#ccff00;color:#ccff00;}
+
+
+
+
+
+.hero{text-align:center;padding:100px 8% 60px}
+.hero h1{font-size:4rem;margin-bottom:20px}
+.hero span{color:#ccff00}
+.hero p{opacity:.8;font-size:1.1rem}
+.toggle{display:flex;justify-content:center;gap:10px;margin-top:30px}
+.toggle button{padding:12px 25px;border:none;border-radius:30px;cursor:pointer}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;padding:50px 8%}
+.card{background:#0d081b;padding:40px;border-radius:25px;border:1px solid rgba(255,255,255,.08);transition:.3s}
+.card:hover{transform:translateY(-10px)}
+.featured{border:2px solid #ccff00;transform:scale(1.04)}
+.price{font-size:3rem;color:#ccff00;margin:20px 0}
+.card ul{list-style:none;margin-top:20px}
+.card li{margin-bottom:12px}
+.btn{display:block;text-align:center;background:#ccff00;color:black;text-decoration:none;padding:14px;border-radius:30px;font-weight:700;margin-top:20px}
+.section{padding:80px 8%}
+.section h2{text-align:center;font-size:3rem;margin-bottom:50px}
+.benefits{display:grid;grid-template-columns:repeat(3,1fr);gap:25px}
+.benefit{background:#0d081b;padding:35px;border-radius:20px;text-align:center}
+.calc{background:#0d081b;padding:40px;border-radius:25px;max-width:700px;margin:auto;text-align:center}
+.calc select{padding:12px;width:100%;margin:20px 0;border-radius:10px}
+.result{font-size:2rem;color:#ccff00;margin-top:20px}
+.testimonials{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:25px;
+}
+
+.testimonial{
+background:#0d081b;
+padding:30px;
+border-radius:24px;
+border:1px solid rgba(255,255,255,.08);
+transition:.35s;
+position:relative;
+overflow:hidden;
+}
+
+.testimonial::before{
+content:'';
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:3px;
+background:linear-gradient(
+90deg,
+#7d2cff,
+#ccff00
+);
+}
+
+.testimonial:hover{
+transform:translateY(-10px);
+border-color:#7d2cff;
+box-shadow:
+0 10px 40px rgba(125,44,255,.25);
+}
+
+.testimonial-header{
+display:flex;
+align-items:center;
+gap:15px;
+margin-bottom:20px;
+}
+
+.avatar{
+width:55px;
+height:55px;
+border-radius:50%;
+background:linear-gradient(
+135deg,
+#7d2cff,
+#b66dff
+);
+display:flex;
+justify-content:center;
+align-items:center;
+font-weight:700;
+font-size:1.2rem;
+}
+
+.testimonial-header h4{
+margin-bottom:3px;
+}
+
+.testimonial-header span{
+font-size:.85rem;
+opacity:.6;
+}
+
+.stars{
+color:#ccff00;
+margin-bottom:15px;
+letter-spacing:3px;
+}
+
+.testimonial p{
+opacity:.85;
+line-height:1.7;
+}
+
+@media(max-width:900px){
+
+.testimonials{
+grid-template-columns:1fr;
+}
+
+}
+.faq-item{background:#0d081b;margin-bottom:15px;border-radius:15px;overflow:hidden}
+.faq-question{padding:20px;cursor:pointer;font-weight:600}
+.faq-answer{display:none;padding:0 20px 20px;opacity:.8}
+.cta{text-align:center;padding:100px 8%}
+.cta h2{font-size:3rem;margin-bottom:20px}
+.cta a{display:inline-block;background:#ccff00;color:black;padding:18px 35px;border-radius:40px;text-decoration:none;font-weight:700}
+@media(max-width:900px){
+.plans,.benefits,.testimonials{grid-template-columns:1fr}
+.hero h1{font-size:2.8rem}
+}.logo img{
+    height: 50px;
+    width: auto;
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<div class="background-glow"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <img src="imagenes/SOFYNE.png" alt="SOFYNE">
+</a>
+  <ul class="nav-links">
+    <li><a href="recursos.html" class="active">Recursos</a></li>
+    <li><a href="ia-tools.html">IA Tools</a></li>
+    <li><a href="precios_sofyne.html">Precios</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+  </ul>
+  <div class="nav-right" id="navRight">
+    <a href="login.html" class="login-btn">Iniciar sesión</a>
+  </div>
+</nav>
+
+<section class="hero">
+<h1>Invierte en creatividad <span>impulsada por IA</span></h1>
+<p>Elige el plan ideal para potenciar tu productividad, creatividad y acceso a recursos exclusivos.</p>
+
+<div class="toggle">
+<button class="active" onclick="setMonthly()">Mensual</button>
+<button onclick="setYearly()">Anual -20%</button>
+</div>
+</section>
+
+<section class="plans">
+<div class="card">
+<h3>Starter</h3>
+<div class="price" id="starter">S/0</div>
+<ul>
+<li>✓ 20 recursos</li>
+<li>✓ 5 prompts IA</li>
+<li>✓ Comunidad</li>
+<li>✗ Licencia comercial</li>
+</ul>
+<a href="#" class="btn">Empezar</a>
+</div>
+
+<div class="card featured">
+<h3>Pro</h3>
+<div class="price" id="pro">S/29</div>
+<ul>
+<li>✓ Recursos ilimitados</li>
+<li>✓ 100 prompts IA</li>
+<li>✓ Herramientas IA</li>
+<li>✓ Comunidad Premium</li>
+<li>✓ Licencia comercial</li>
+</ul>
+<a href="#" class="btn">Elegir Pro</a>
+</div>
+
+<div class="card">
+<h3>Business</h3>
+<div class="price" id="business">S/79</div>
+<ul>
+<li>✓ Todo lo de Pro</li>
+<li>✓ IA avanzada</li>
+<li>✓ Soporte prioritario</li>
+<li>✓ Recursos exclusivos</li>
+</ul>
+<a href="#" class="btn">Elegir Business</a>
+</div>
+</section>
+
+<section class="section">
+<h2>¿Por qué elegir SOFYNE?</h2>
+<div class="benefits">
+<div class="benefit">⚡<h3>Ahorra tiempo</h3><p>Automatiza tareas creativas.</p></div>
+<div class="benefit">🎨<h3>Crea más rápido</h3><p>Accede a recursos listos para usar.</p></div>
+<div class="benefit">🤖<h3>Potencia tu creatividad</h3><p>Ideas impulsadas por IA.</p></div>
+</div>
+</section>
+
+<section class="section">
+<h2>Calculadora de Ahorro</h2>
+<div class="calc">
+<select id="plan" onchange="calcular()">
+<option value="10">Starter</option>
+<option value="40">Pro</option>
+<option value="80">Business</option>
+</select>
+<p>Horas ahorradas por mes</p>
+<div class="result" id="result">10 horas</div>
+</div>
+</section>
+
+
+
+
+
+
+<section class="section">
+
+<h2>Lo que dicen nuestros usuarios</h2>
+
+<div class="testimonials">
+
+<div class="testimonial">
+
+<div class="testimonial-header">
+
+<div class="avatar">A</div>
+
+<div>
+<h4>Andrea M.</h4>
+<span>Brand Designer</span>
+</div>
+
+</div>
+
+<div class="stars">★★★★★</div>
+
+<p>
+"SOFYNE redujo mi tiempo de trabajo a la mitad.
+Ahora puedo entregar proyectos más rápido y con mejor calidad."
+</p>
+
+</div>
+
+<div class="testimonial">
+
+<div class="testimonial-header">
+
+<div class="avatar">C</div>
+
+<div>
+<h4>Carlos R.</h4>
+<span>AI Content Creator</span>
+</div>
+
+</div>
+
+<div class="stars">★★★★★</div>
+
+<p>
+"Los prompts IA son increíblemente útiles.
+Me ahorran horas de investigación cada semana."
+</p>
+
+</div>
+
+<div class="testimonial">
+
+<div class="testimonial-header">
+
+<div class="avatar">L</div>
+
+<div>
+<h4>Lucía A.</h4>
+<span>Packaging Designer</span>
+</div>
+
+</div>
+
+<div class="stars">★★★★★</div>
+
+<p>
+"La comunidad me ayudó a conseguir clientes y mejorar mis proyectos con feedback real."
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+<h2>Preguntas frecuentes</h2>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">¿Puedo cancelar cuando quiera?</div>
+<div class="faq-answer">Sí, puedes cancelar tu suscripción en cualquier momento.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">¿La comunidad está incluida?</div>
+<div class="faq-answer">Sí, todos los planes incluyen acceso a la comunidad.</div>
+</div>
+
+<div class="faq-item">
+<div class="faq-question" onclick="toggleFaq(this)">¿Incluye licencia comercial?</div>
+<div class="faq-answer">Disponible en Pro y Business.</div>
+</div>
+
+</section>
+
+<section class="cta">
+<h2>Empieza a crear sin límites</h2>
+<a href="#">Comenzar con SOFYNE</a>
+</section>
+
+<script>
+function calcular(){
+let value=document.getElementById('plan').value;
+document.getElementById('result').innerText=value+' horas';
+}
+
+function toggleFaq(el){
+let answer=el.nextElementSibling;
+answer.style.display=answer.style.display==='block'?'none':'block';
+}
+
+function setMonthly(){
+document.getElementById('starter').innerText='S/0';
+document.getElementById('pro').innerText='S/29';
+document.getElementById('business').innerText='S/79';
+}
+
+function setYearly(){
+document.getElementById('starter').innerText='S/0';
+document.getElementById('pro').innerText='S/23';
+document.getElementById('business').innerText='S/63';
+}
+</script>
+
+</body>
+</html>

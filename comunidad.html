@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOFYNE</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;scroll-behavior:smooth;}
+
+body{background:#05020f;color:white;overflow-x:hidden;}
+
+.background-glow{position:fixed;width:900px;height:900px;background:radial-gradient(circle,#6f00ff 0%,transparent 70%);opacity:.25;top:-300px;right:-250px;z-index:-1;}
+
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Outfit',sans-serif;scroll-behavior:smooth;}
+body{background:#05020f;color:white;overflow-x:hidden;}
+.bg-glow{position:fixed;width:900px;height:900px;background:radial-gradient(circle,#6f00ff 0%,transparent 70%);opacity:.2;top:-300px;right:-250px;z-index:-1;pointer-events:none;}
+.navbar{display:flex;justify-content:space-between;align-items:center;padding:22px 8%;position:sticky;top:0;background:rgba(5,2,15,.92);backdrop-filter:blur(12px);z-index:999;border-bottom:1px solid rgba(255,255,255,.05);}
+.logo{font-size:1.8rem;font-weight:800;color:#b66dff;text-decoration:none;}
+.nav-links{display:flex;gap:28px;list-style:none;}
+.nav-links a{text-decoration:none;color:rgba(255,255,255,.75);transition:.25s;font-size:.95rem;}
+.nav-links a:hover,.nav-links a.active{color:#ccff00;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.login-btn{padding:10px 22px;border:none;border-radius:30px;background:#7d2cff;color:white;cursor:pointer;font-weight:600;font-size:.9rem;text-decoration:none;display:inline-block;transition:.2s;}
+.login-btn:hover{background:#9040ff;}
+
+
+
+/* HERO */
+.hero{min-height:90vh;display:flex;justify-content:space-between;align-items:center;padding:0 8%;}
+.hero-left{max-width:650px;}
+.badge{display:inline-block;padding:10px 18px;border:1px solid #6f00ff;border-radius:40px;margin-bottom:25px;color:#b66dff;}
+.hero h1{font-size:4.5rem;line-height:1;margin-bottom:25px;}
+.hero h1 span{color:#ccff00;}
+.hero p{font-size:1.2rem;opacity:.8;margin-bottom:30px;}
+.hero-buttons{display:flex;gap:15px;flex-wrap:wrap;}
+.primary-btn{padding:15px 30px;border:none;border-radius:40px;background:#ccff00;font-weight:700;cursor:pointer;color:#05020f;}
+.secondary-btn{padding:15px 30px;border-radius:40px;border:1px solid #7d2cff;background:transparent;color:white;cursor:pointer;}
+.hero-right{display:flex;flex-direction:column;gap:25px;}
+.floating-card{width:170px;height:140px;background:rgba(255,255,255,.05);backdrop-filter:blur(15px);border-radius:25px;display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:2rem;border:1px solid rgba(255,255,255,.1);transition:.3s;}
+.floating-card:hover{transform:translateY(-10px);}
+
+/* FEATURES */
+.features{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:80px 8%;}
+.feature-card{background:#0d081b;padding:30px;border-radius:20px;transition:.3s;}
+.feature-card:hover{transform:translateY(-8px);border:1px solid #ccff00;}
+.feature-card h3{margin-bottom:15px;}
+
+/* RESOURCES */
+.resources,.ai-section,.pricing{padding:80px 8%;}
+.resources h2,.ai-section h2,.pricing h2{font-size:3rem;margin-bottom:40px;}
+.resource-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.resource-card{padding:40px;background:#0d081b;border-radius:20px;border:1px solid rgba(255,255,255,.08);transition:.3s;}
+.resource-card:hover{transform:translateY(-5px);border-color:#ccff00;}
+textarea{width:100%;height:180px;background:#0d081b;border:none;padding:20px;color:white;font-size:1rem;border-radius:20px;margin-bottom:20px;}
+#resultado{margin-top:20px;background:#0d081b;padding:30px;border-radius:20px;min-height:100px;display:flex;align-items:center;}
+
+/* PRICING */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:25px;}
+.price-card{background:#0d081b;padding:40px;border-radius:25px;text-align:center;}
+.price-card span{display:block;font-size:2rem;color:#ccff00;margin:20px 0;}
+.featured{border:2px solid #ccff00;}
+
+/* ============================================================
+   COMUNIDAD — rediseño completo
+   ============================================================ */
+#comunidad{padding:80px 8%;}
+.community-header{margin-bottom:40px;}
+.community-header h2{font-size:3rem;margin-bottom:10px;}
+.community-header p{opacity:.7;font-size:1.1rem;}
+
+.community-layout{display:grid;grid-template-columns:220px 1fr 260px;gap:24px;align-items:start;}
+
+/* Sidebar izquierdo */
+.community-sidebar{background:#0d081b;border-radius:20px;padding:24px;position:sticky;top:90px;border:1px solid rgba(255,255,255,.07);}
+.community-sidebar h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;opacity:.5;margin-bottom:16px;}
+.channel-list{list-style:none;display:flex;flex-direction:column;gap:4px;}
+.channel-list li{padding:9px 12px;border-radius:10px;cursor:pointer;transition:.2s;opacity:.8;font-size:.95rem;display:flex;align-items:center;gap:8px;}
+.channel-list li:hover,.channel-list li.active{background:rgba(127,44,255,.25);opacity:1;color:#ccff00;}
+.channel-list li span.count{margin-left:auto;background:rgba(204,255,0,.15);color:#ccff00;font-size:.7rem;padding:2px 7px;border-radius:20px;font-weight:600;}
+
+/* Feed central */
+.community-feed{display:flex;flex-direction:column;gap:20px;}
+
+/* Crear publicación */
+.create-post{background:#0d081b;border-radius:20px;padding:20px;border:1px solid rgba(255,255,255,.07);}
+.create-post-top{display:flex;gap:12px;align-items:flex-start;}
+.avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#7d2cff,#ccff00);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.85rem;flex-shrink:0;}
+.create-post textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);height:90px;margin-bottom:0;border-radius:12px;resize:none;font-size:.95rem;}
+.create-post textarea:focus{outline:none;border-color:#7d2cff;}
+.create-post-actions{display:flex;justify-content:space-between;align-items:center;margin-top:14px;}
+.post-tools{display:flex;gap:12px;}
+.post-tool-btn{background:none;border:none;color:rgba(255,255,255,.5);cursor:pointer;font-size:1.3rem;padding:4px;transition:.2s;}
+.post-tool-btn:hover{color:#ccff00;}
+.publish-btn{padding:9px 22px;background:#7d2cff;color:white;border:none;border-radius:30px;cursor:pointer;font-weight:600;font-size:.9rem;transition:.2s;}
+.publish-btn:hover{background:#9040ff;}
+
+/* Filtros */
+.feed-filters{display:flex;gap:10px;flex-wrap:wrap;}
+.filter-btn{padding:7px 18px;border-radius:30px;border:1px solid rgba(255,255,255,.12);background:transparent;color:rgba(255,255,255,.7);cursor:pointer;font-size:.88rem;transition:.2s;font-family:'Outfit',sans-serif;}
+.filter-btn:hover,.filter-btn.active{background:#ccff00;color:#05020f;border-color:#ccff00;font-weight:600;}
+
+/* Post card */
+.post-card{background:#0d081b;border-radius:20px;padding:24px;border:1px solid rgba(255,255,255,.07);transition:.3s;animation:fadeUp .4s ease both;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.post-card:hover{border-color:rgba(127,44,255,.4);transform:translateY(-3px);}
+.post-header{display:flex;align-items:center;gap:12px;margin-bottom:14px;}
+.post-header .avatar{width:36px;height:36px;font-size:.75rem;}
+.post-meta{flex:1;}
+.post-author{font-weight:600;font-size:.95rem;}
+.post-time{font-size:.78rem;opacity:.5;margin-top:1px;}
+.post-badge{padding:3px 10px;border-radius:20px;font-size:.72rem;font-weight:600;background:rgba(127,44,255,.25);color:#b66dff;border:1px solid rgba(127,44,255,.3);}
+.post-badge.green{background:rgba(204,255,0,.12);color:#ccff00;border-color:rgba(204,255,0,.3);}
+.post-card h4{font-size:1.05rem;margin-bottom:8px;}
+.post-card>p{opacity:.75;font-size:.92rem;line-height:1.5;margin-bottom:14px;}
+.post-image-placeholder{background:linear-gradient(135deg,rgba(127,44,255,.2),rgba(204,255,0,.1));border-radius:14px;height:140px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:16px;border:1px solid rgba(255,255,255,.06);letter-spacing:.05em;opacity:.85;}
+.post-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;}
+.tag{padding:3px 10px;border-radius:20px;font-size:.75rem;background:rgba(255,255,255,.06);color:rgba(255,255,255,.7);cursor:pointer;transition:.2s;}
+.tag:hover{background:#ccff00;color:#05020f;}
+
+/* Acciones del post */
+.post-actions{display:flex;align-items:center;gap:6px;border-top:1px solid rgba(255,255,255,.07);padding-top:14px;}
+.action-btn{display:flex;align-items:center;gap:5px;padding:6px 12px;border-radius:20px;border:none;background:none;color:rgba(255,255,255,.6);cursor:pointer;font-size:.85rem;font-family:'Outfit',sans-serif;transition:.2s;}
+.action-btn:hover{background:rgba(255,255,255,.07);color:white;}
+.action-btn.liked{color:#ff4d6d;}
+.action-btn.saved{color:#ccff00;}
+.action-btn svg{width:15px;height:15px;flex-shrink:0;}
+.action-sep{flex:1;}
+
+/* Comentarios */
+.comments-section{margin-top:14px;border-top:1px solid rgba(255,255,255,.07);padding-top:14px;display:none;}
+.comments-section.open{display:block;}
+.comment{display:flex;gap:10px;margin-bottom:12px;animation:fadeUp .3s ease both;}
+.comment .avatar{width:28px;height:28px;font-size:.65rem;flex-shrink:0;}
+.comment-body{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 12px;flex:1;}
+.comment-author{font-size:.78rem;font-weight:600;margin-bottom:3px;}
+.comment-text{font-size:.85rem;opacity:.8;}
+.comment-input-row{display:flex;gap:10px;align-items:center;margin-top:10px;}
+.comment-input-row .avatar{width:28px;height:28px;font-size:.65rem;}
+.comment-input-row input{flex:1;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:7px 14px;color:white;font-size:.85rem;font-family:'Outfit',sans-serif;}
+.comment-input-row input:focus{outline:none;border-color:#7d2cff;}
+.comment-send{background:#7d2cff;border:none;border-radius:20px;padding:7px 14px;color:white;cursor:pointer;font-size:.8rem;font-weight:600;}
+
+/* Sidebar derecho */
+.community-right{display:flex;flex-direction:column;gap:16px;position:sticky;top:90px;}
+.right-widget{background:#0d081b;border-radius:20px;padding:20px;border:1px solid rgba(255,255,255,.07);}
+.right-widget h3{font-size:.85rem;text-transform:uppercase;letter-spacing:.12em;opacity:.5;margin-bottom:14px;}
+.trend-item{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);cursor:pointer;transition:.2s;}
+.trend-item:last-child{border-bottom:none;}
+.trend-item:hover .trend-tag{color:#ccff00;}
+.trend-tag{font-weight:600;font-size:.9rem;transition:.2s;}
+.trend-count{font-size:.78rem;opacity:.5;}
+.creator-item{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);}
+.creator-item:last-child{border-bottom:none;}
+.creator-rank{font-size:1rem;width:22px;}
+.creator-info{flex:1;}
+.creator-name{font-size:.9rem;font-weight:600;}
+.creator-posts{font-size:.75rem;opacity:.5;margin-top:1px;}
+.creator-follow{padding:4px 12px;border:1px solid #7d2cff;border-radius:20px;background:transparent;color:#b66dff;cursor:pointer;font-size:.75rem;font-weight:600;transition:.2s;}
+.creator-follow:hover{background:#7d2cff;color:white;}
+
+/* Toast */
+#toast{position:fixed;bottom:30px;right:30px;background:#0d081b;border:1px solid #7d2cff;color:white;padding:12px 22px;border-radius:14px;font-size:.9rem;z-index:9999;opacity:0;transform:translateY(10px);transition:.3s;pointer-events:none;}
+#toast.show{opacity:1;transform:translateY(0);}
+
+/* Footer */
+footer{padding:80px;text-align:center;}
+footer h2{font-size:3rem;color:#b66dff;margin-bottom:15px;}
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media(max-width:1100px){
+  .community-layout{grid-template-columns:1fr 1fr;}
+  .community-sidebar{grid-column:1/3;position:static;display:flex;gap:20px;align-items:flex-start;}
+  .community-sidebar .channel-list{flex-direction:row;flex-wrap:wrap;}
+  .community-sidebar h3{display:none;}
+  .community-right{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:16px;position:static;}
+}
+@media(max-width:900px){
+  .hero{flex-direction:column;padding-top:80px;gap:50px;}
+  .hero h1{font-size:3rem;}
+  .nav-links{display:none;}
+  .features{grid-template-columns:1fr;}
+  .resource-grid{grid-template-columns:1fr;}
+  .pricing-grid{grid-template-columns:1fr;}
+  .community-layout{grid-template-columns:1fr;}
+  .community-sidebar{grid-column:1;}
+  .community-right{grid-column:1;grid-template-columns:1fr;}
+}
+.logo img{
+    height: 50px;
+    width: auto;
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<div id="toast"></div>
+<div class="background-glow"></div>
+
+<nav class="navbar">
+  <a href="index.html" class="logo">
+    <img src="imagenes/SOFYNE.png" alt="SOFYNE">
+</a>
+  <ul class="nav-links">
+    <li><a href="recursos.html">Recursos</a></li>
+    <li><a href="ia-tools.html" class="active">IA Tools</a></li>
+    <li><a href="precios_sofyne.html">Precios</a></li>
+    <li><a href="comunidad.html">Comunidad</a></li>
+  </ul>
+  <div class="nav-right" id="navRight">
+    <a href="login.html" class="login-btn">Iniciar sesión</a>
+  </div>
+</nav>
+
+<!-- ====================================================
+     COMUNIDAD
+     ==================================================== -->
+<section id="comunidad">
+  <div class="community-header">
+    <h2>Comunidad SOFYNE</h2>
+    <p>Comparte tu trabajo, inspírate y recibe feedback de otros creativos.</p>
+  </div>
+
+  <div class="community-layout">
+
+    <!-- SIDEBAR izquierdo -->
+    <aside class="community-sidebar">
+      <h3>Canales</h3>
+      <ul class="channel-list" id="channelList">
+        <li class="active" data-channel="all" onclick="filterChannel(this,'all')">🌐 Todo <span class="count">412</span></li>
+        <li data-channel="branding" onclick="filterChannel(this,'branding')">🎨 Branding <span class="count">128</span></li>
+        <li data-channel="ia" onclick="filterChannel(this,'ia')">🤖 IA Showcase <span class="count">97</span></li>
+        <li data-channel="freelance" onclick="filterChannel(this,'freelance')">💼 Freelance <span class="count">54</span></li>
+        <li data-channel="feedback" onclick="filterChannel(this,'feedback')">💬 Feedback <span class="count">43</span></li>
+        <li data-channel="projects" onclick="filterChannel(this,'projects')">🚀 Proyectos <span class="count">90</span></li>
+      </ul>
+    </aside>
+
+    <!-- FEED central -->
+    <div>
+      <!-- Crear publicación -->
+      <div class="create-post" style="margin-bottom:20px;">
+        <div class="create-post-top">
+          <div class="avatar" id="myAvatar">Yo</div>
+          <textarea id="newPostText" placeholder="Comparte un proyecto, recurso o idea con la comunidad..."></textarea>
+        </div>
+        <div class="create-post-actions">
+          <div class="post-tools">
+            <button class="post-tool-btn" title="Imagen" onclick="toast('Adjuntar imagen próximamente 🖼️')">🖼️</button>
+            <button class="post-tool-btn" title="Etiqueta" onclick="toast('Etiquetas próximamente 🏷️')">🏷️</button>
+            <button class="post-tool-btn" title="Enlace" onclick="toast('Añadir enlace próximamente 🔗')">🔗</button>
+          </div>
+          <button class="publish-btn" onclick="publishPost()">Publicar</button>
+        </div>
+      </div>
+
+      <!-- Filtros -->
+      <div class="feed-filters" style="margin-bottom:20px;">
+        <button class="filter-btn active" onclick="setFilter(this,'recientes')">🕐 Recientes</button>
+        <button class="filter-btn" onclick="setFilter(this,'populares')">🔥 Populares</button>
+        <button class="filter-btn" onclick="setFilter(this,'destacados')">⭐ Destacados</button>
+      </div>
+
+      <!-- Feed de publicaciones -->
+      <div class="community-feed" id="communityFeed">
+
+        <div class="post-card" data-channel="branding">
+          <div class="post-header">
+            <div class="avatar" style="background:linear-gradient(135deg,#7d2cff,#ff6b9d);">AM</div>
+            <div class="post-meta">
+              <div class="post-author">Andrea M.</div>
+              <div class="post-time">Hace 2 horas</div>
+            </div>
+            <span class="post-badge green">Destacado</span>
+          </div>
+          <h4>Identidad visual para startup fintech</h4>
+          <p>Creada con Prompt Branding IA + Kit de Identidad Visual. Enfoque minimalista con paleta neón.</p>
+          <div class="post-image-placeholder">🎨 Proyecto Destacado</div>
+          <div class="post-tags">
+            <span class="tag">#Branding</span>
+            <span class="tag">#Fintech</span>
+            <span class="tag">#Identidad</span>
+          </div>
+          <div class="post-actions">
+            <button class="action-btn" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>124</span>
+            </button>
+            <button class="action-btn" onclick="toggleComments(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>18</span>
+            </button>
+            <button class="action-btn" onclick="sharePost(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Compartir
+            </button>
+            <div class="action-sep"></div>
+            <button class="action-btn" onclick="toggleSave(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              Guardar
+            </button>
+          </div>
+          <div class="comments-section">
+            <div id="comments-1">
+              <div class="comment">
+                <div class="avatar" style="background:linear-gradient(135deg,#00c9ff,#7d2cff);">CR</div>
+                <div class="comment-body">
+                  <div class="comment-author">Carlos R.</div>
+                  <div class="comment-text">¡Increíble paleta de colores! ¿Qué fuente usaste para el logotipo?</div>
+                </div>
+              </div>
+              <div class="comment">
+                <div class="avatar" style="background:linear-gradient(135deg,#f7971e,#ffd200);">LA</div>
+                <div class="comment-body">
+                  <div class="comment-author">Lucía A.</div>
+                  <div class="comment-text">Me encanta el enfoque minimalista. Muy profesional 🔥</div>
+                </div>
+              </div>
+            </div>
+            <div class="comment-input-row">
+              <div class="avatar" style="width:28px;height:28px;font-size:.65rem;">Yo</div>
+              <input type="text" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter')addComment(this,'comments-1')">
+              <button class="comment-send" onclick="addComment(this.previousElementSibling,'comments-1')">Enviar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card" data-channel="ia">
+          <div class="post-header">
+            <div class="avatar" style="background:linear-gradient(135deg,#00c9ff,#7d2cff);">CR</div>
+            <div class="post-meta">
+              <div class="post-author">Carlos R.</div>
+              <div class="post-time">Hace 5 horas</div>
+            </div>
+            <span class="post-badge">IA Showcase</span>
+          </div>
+          <h4>Campaña Instagram Café con IA generativa</h4>
+          <p>Usé los prompts de SOFYNE + Midjourney para crear 9 piezas de contenido en menos de 1 hora.</p>
+          <div class="post-image-placeholder">☕ Campaña Visual</div>
+          <div class="post-tags">
+            <span class="tag">#AIContent</span>
+            <span class="tag">#Instagram</span>
+            <span class="tag">#Marketing</span>
+          </div>
+          <div class="post-actions">
+            <button class="action-btn" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>92</span>
+            </button>
+            <button class="action-btn" onclick="toggleComments(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>12</span>
+            </button>
+            <button class="action-btn" onclick="sharePost(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Compartir
+            </button>
+            <div class="action-sep"></div>
+            <button class="action-btn" onclick="toggleSave(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              Guardar
+            </button>
+          </div>
+          <div class="comments-section">
+            <div id="comments-2">
+              <div class="comment">
+                <div class="avatar" style="background:linear-gradient(135deg,#7d2cff,#ff6b9d);">AM</div>
+                <div class="comment-body">
+                  <div class="comment-author">Andrea M.</div>
+                  <div class="comment-text">¿Qué prompt usaste para la composición? Resultados increíbles</div>
+                </div>
+              </div>
+            </div>
+            <div class="comment-input-row">
+              <div class="avatar" style="width:28px;height:28px;font-size:.65rem;">Yo</div>
+              <input type="text" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter')addComment(this,'comments-2')">
+              <button class="comment-send" onclick="addComment(this.previousElementSibling,'comments-2')">Enviar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="post-card" data-channel="projects">
+          <div class="post-header">
+            <div class="avatar" style="background:linear-gradient(135deg,#f7971e,#ffd200);">LA</div>
+            <div class="post-meta">
+              <div class="post-author">Lucía A.</div>
+              <div class="post-time">Hace 1 día</div>
+            </div>
+            <span class="post-badge">Proyectos</span>
+          </div>
+          <h4>Pack de packaging sostenible</h4>
+          <p>Diseño de packaging para marca eco-friendly usando mockups premium y guía estratégica de SOFYNE.</p>
+          <div class="post-image-placeholder">🌿 Packaging Ecológico</div>
+          <div class="post-tags">
+            <span class="tag">#Packaging</span>
+            <span class="tag">#Eco</span>
+            <span class="tag">#Diseño</span>
+          </div>
+          <div class="post-actions">
+            <button class="action-btn" onclick="toggleLike(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+              <span>67</span>
+            </button>
+            <button class="action-btn" onclick="toggleComments(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              <span>9</span>
+            </button>
+            <button class="action-btn" onclick="sharePost(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Compartir
+            </button>
+            <div class="action-sep"></div>
+            <button class="action-btn" onclick="toggleSave(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+              Guardar
+            </button>
+          </div>
+          <div class="comments-section">
+            <div id="comments-3"></div>
+            <div class="comment-input-row">
+              <div class="avatar" style="width:28px;height:28px;font-size:.65rem;">Yo</div>
+              <input type="text" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter')addComment(this,'comments-3')">
+              <button class="comment-send" onclick="addComment(this.previousElementSibling,'comments-3')">Enviar</button>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /community-feed -->
+    </div>
+
+    <!-- SIDEBAR derecho -->
+    <aside class="community-right">
+
+      <div class="right-widget">
+        <h3>🔥 Tendencias</h3>
+        <div class="trend-item"><span class="trend-tag">#Branding</span><span class="trend-count">245 proyectos</span></div>
+        <div class="trend-item"><span class="trend-tag">#AIContent</span><span class="trend-count">190 proyectos</span></div>
+        <div class="trend-item"><span class="trend-tag">#Packaging</span><span class="trend-count">160 proyectos</span></div>
+        <div class="trend-item"><span class="trend-tag">#UX</span><span class="trend-count">134 proyectos</span></div>
+        <div class="trend-item"><span class="trend-tag">#Freelance</span><span class="trend-count">98 proyectos</span></div>
+      </div>
+
+      <div class="right-widget">
+        <h3>🏆 Top Creadores</h3>
+        <div class="creator-item">
+          <span class="creator-rank">🥇</span>
+          <div class="avatar" style="width:32px;height:32px;font-size:.7rem;background:linear-gradient(135deg,#7d2cff,#ff6b9d);flex-shrink:0;">AM</div>
+          <div class="creator-info"><div class="creator-name">Andrea M.</div><div class="creator-posts">48 proyectos</div></div>
+          <button class="creator-follow" onclick="toast('Siguiendo a Andrea M. ✅')">Seguir</button>
+        </div>
+        <div class="creator-item">
+          <span class="creator-rank">🥈</span>
+          <div class="avatar" style="width:32px;height:32px;font-size:.7rem;background:linear-gradient(135deg,#00c9ff,#7d2cff);flex-shrink:0;">CR</div>
+          <div class="creator-info"><div class="creator-name">Carlos R.</div><div class="creator-posts">35 proyectos</div></div>
+          <button class="creator-follow" onclick="toast('Siguiendo a Carlos R. ✅')">Seguir</button>
+        </div>
+        <div class="creator-item">
+          <span class="creator-rank">🥉</span>
+          <div class="avatar" style="width:32px;height:32px;font-size:.7rem;background:linear-gradient(135deg,#f7971e,#ffd200);flex-shrink:0;">LA</div>
+          <div class="creator-info"><div class="creator-name">Lucía A.</div><div class="creator-posts">29 proyectos</div></div>
+          <button class="creator-follow" onclick="toast('Siguiendo a Lucía A. ✅')">Seguir</button>
+        </div>
+      </div>
+
+      <div class="right-widget">
+        <h3>📊 Stats comunidad</h3>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px;">
+          <div style="background:rgba(127,44,255,.12);border-radius:12px;padding:12px;text-align:center;">
+            <div style="font-size:1.4rem;font-weight:700;color:#b66dff;">2.4K</div>
+            <div style="font-size:.72rem;opacity:.6;margin-top:2px;">Miembros</div>
+          </div>
+          <div style="background:rgba(204,255,0,.08);border-radius:12px;padding:12px;text-align:center;">
+            <div style="font-size:1.4rem;font-weight:700;color:#ccff00;">412</div>
+            <div style="font-size:.72rem;opacity:.6;margin-top:2px;">Proyectos</div>
+          </div>
+          <div style="background:rgba(255,77,109,.08);border-radius:12px;padding:12px;text-align:center;">
+            <div style="font-size:1.4rem;font-weight:700;color:#ff4d6d;">8.9K</div>
+            <div style="font-size:.72rem;opacity:.6;margin-top:2px;">Likes</div>
+          </div>
+          <div style="background:rgba(0,201,255,.08);border-radius:12px;padding:12px;text-align:center;">
+            <div style="font-size:1.4rem;font-weight:700;color:#00c9ff;">1.2K</div>
+            <div style="font-size:.72rem;opacity:.6;margin-top:2px;">Comentarios</div>
+          </div>
+        </div>
+      </div>
+
+    </aside>
+  </div>
+</section>
+
+<footer>
+  <h2>SOFYNE</h2>
+  <p>Ideas más inteligentes. Resultados más rápidos.</p>
+</footer>
+
+<script>
+
+/* ── Generador IA ── */
+function generarIdea(){
+  const ideas=["Crear una identidad visual cyberpunk para una startup tecnológica.","Desarrollar una campaña de Instagram enfocada en productividad creativa.","Diseñar un branding minimalista para una empresa de inteligencia artificial.","Crear contenido para TikTok utilizando IA generativa.","Construir una marca tecnológica inspirada en innovación y creatividad.","Generar una estrategia visual para diseñadores freelance.","Desarrollar un kit de branding completo para emprendedores digitales.","Crear una campaña visual futurista para una aplicación móvil.","Desarrollar contenido para redes basado en IA y automatización."];
+  document.getElementById("resultado").innerHTML=ideas[Math.floor(Math.random()*ideas.length)];
+}
+
+/* ── Toast ── */
+function toast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),2500);
+}
+
+/* ── Like ── */
+function toggleLike(btn){
+  const span=btn.querySelector('span');
+  const n=parseInt(span.textContent);
+  if(btn.classList.toggle('liked')){span.textContent=n+1;toast('❤️ Me gusta añadido');}
+  else{span.textContent=n-1;}
+}
+
+/* ── Guardar ── */
+function toggleSave(btn){
+  if(btn.classList.toggle('saved')){toast('🔖 Guardado en tu colección');}
+  else{toast('Eliminado de guardados');}
+}
+
+/* ── Compartir ── */
+function sharePost(btn){toast('🔗 Enlace copiado al portapapeles');}
+
+/* ── Comentarios toggle ── */
+function toggleComments(btn){
+  const card=btn.closest('.post-card');
+  const section=card.querySelector('.comments-section');
+  section.classList.toggle('open');
+  const span=btn.querySelector('span');
+  // scroll suave
+  if(section.classList.contains('open'))section.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ── Añadir comentario ── */
+let commentCounter=10;
+function addComment(input,containerId){
+  const text=input.value.trim();
+  if(!text)return;
+  const container=document.getElementById(containerId);
+  const avatarColors=[
+    'linear-gradient(135deg,#7d2cff,#ccff00)',
+    'linear-gradient(135deg,#00c9ff,#ccff00)',
+    'linear-gradient(135deg,#ff6b9d,#7d2cff)'
+  ];
+  const div=document.createElement('div');
+  div.className='comment';
+  div.style.animationDelay='0s';
+  div.innerHTML=`
+    <div class="avatar" style="width:28px;height:28px;font-size:.65rem;background:${avatarColors[commentCounter%3]};">Yo</div>
+    <div class="comment-body">
+      <div class="comment-author">Tú</div>
+      <div class="comment-text">${escapeHtml(text)}</div>
+    </div>`;
+  container.appendChild(div);
+  input.value='';
+  commentCounter++;
+  // actualizar contador del botón
+  const card=container.closest('.post-card');
+  const commentBtn=card.querySelector('.action-btn:nth-child(2) span');
+  if(commentBtn)commentBtn.textContent=parseInt(commentBtn.textContent)+1;
+  toast('💬 Comentario publicado');
+}
+
+function escapeHtml(t){
+  const d=document.createElement('div');
+  d.appendChild(document.createTextNode(t));
+  return d.innerHTML;
+}
+
+/* ── Publicar post ── */
+let postCounter=4;
+function publishPost(){
+  const text=document.getElementById('newPostText').value.trim();
+  if(!text){toast('✍️ Escribe algo antes de publicar');return;}
+  const feed=document.getElementById('communityFeed');
+  const card=document.createElement('div');
+  card.className='post-card';
+  card.setAttribute('data-channel','all');
+  card.style.animationDelay='0s';
+  const commId='comments-new-'+postCounter;
+  card.innerHTML=`
+    <div class="post-header">
+      <div class="avatar">Yo</div>
+      <div class="post-meta">
+        <div class="post-author">Tú</div>
+        <div class="post-time">Ahora mismo</div>
+      </div>
+      <span class="post-badge green">Nuevo</span>
+    </div>
+    <p>${escapeHtml(text)}</p>
+    <div class="post-tags"><span class="tag">#MiPost</span></div>
+    <div class="post-actions">
+      <button class="action-btn" onclick="toggleLike(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        <span>0</span>
+      </button>
+      <button class="action-btn" onclick="toggleComments(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+        <span>0</span>
+      </button>
+      <button class="action-btn" onclick="sharePost(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Compartir
+      </button>
+      <div class="action-sep"></div>
+      <button class="action-btn" onclick="toggleSave(this)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+        Guardar
+      </button>
+    </div>
+    <div class="comments-section">
+      <div id="${commId}"></div>
+      <div class="comment-input-row">
+        <div class="avatar" style="width:28px;height:28px;font-size:.65rem;">Yo</div>
+        <input type="text" placeholder="Escribe un comentario..." onkeydown="if(event.key==='Enter')addComment(this,'${commId}')">
+        <button class="comment-send" onclick="addComment(this.previousElementSibling,'${commId}')">Enviar</button>
+      </div>
+    </div>`;
+  feed.prepend(card);
+  document.getElementById('newPostText').value='';
+  postCounter++;
+  toast('🚀 Publicación compartida con la comunidad');
+}
+
+/* ── Filtros del feed ── */
+function setFilter(btn,type){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  const cards=document.querySelectorAll('#communityFeed .post-card');
+  if(type==='populares'){
+    const arr=Array.from(cards).sort((a,b)=>{
+      const la=parseInt(a.querySelector('.action-btn span').textContent)||0;
+      const lb=parseInt(b.querySelector('.action-btn span').textContent)||0;
+      return lb-la;
+    });
+    arr.forEach(c=>document.getElementById('communityFeed').appendChild(c));
+  } else if(type==='destacados'){
+    cards.forEach(c=>{
+      const badge=c.querySelector('.post-badge.green');
+      c.style.display=badge?'':'none';
+    });
+  } else {
+    cards.forEach(c=>c.style.display='');
+  }
+  toast(type==='recientes'?'🕐 Mostrando más recientes':type==='populares'?'🔥 Ordenado por popularidad':'⭐ Solo destacados');
+}
+
+/* ── Filtro por canal ── */
+function filterChannel(el,channel){
+  document.querySelectorAll('#channelList li').forEach(li=>li.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('#communityFeed .post-card').forEach(card=>{
+    if(channel==='all'){card.style.display='';}
+    else{card.style.display=card.getAttribute('data-channel')===channel?'':'none';}
+  });
+  // reset filtros visuales
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.filter-btn')[0].classList.add('active');
+}
+
+</script>
+</body>
+</html>
